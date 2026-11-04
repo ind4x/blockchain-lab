@@ -12,6 +12,7 @@ Mundiapolis University.
 | :--- | :--- | :--- | :--- | :--- |
 | **[TP-01](./TP-01)** | Cryptographic Primitives & Proof of Work | SHA-256 digest properties, block chaining, PoW mining loops, exponential difficulty scaling, tampering cost analysis | Immutability validation, avalanche demonstration | [Notebook](./TP-01/main.ipynb) |
 | **[TP-02](./TP-02)** | Proof of Stake & Network Slashing | Flask REST client-server architecture, stake-weighted proposer selection ($R_1-R_7$), compounding staking rewards, statistical fraud detection, slashing | Multi-node simulation, stress test suite | [Notebook](./TP-02/main.ipynb)<br>[Runner](./TP-02/main.py) |
+| **[TP-04](./TP-04)** | Smart Contract Engineering & EVM State Machines | Solidity state machines, Checks-Effects-Interactions (CEI), target-bounded treasury pools, time-locked licensing, conditional crowdfunding escrow | 4 Solidity contracts, verification suites | [Lab Root](./TP-04/README.md)<br>[Report](./TP-04/docs/rapport_04_blockchain.pdf) |
 
 ---
 
@@ -66,15 +67,23 @@ jupyter notebook TP-01/main.ipynb
   jupyter notebook TP-02/main.ipynb
   ```
 
+#### Running TP-04 (Solidity Smart Contracts)
+Deploy and test the contracts in [Remix Ethereum IDE](https://remix.ethereum.org) using the **Remix VM (Cancun)**:
+- **Exercice 1:** `TP-04/exercice-1/Distributeur.sol` (Vending Machine & Access Control)
+- **Exercice 2:** `TP-04/exercice-2/Cagnotte.sol` (Capped Treasury & CEI Payout)
+- **Exercice 3:** `TP-04/exercice-3/Licence.sol` (Temporal Software Licensing)
+- **Exercice 4:** `TP-04/exercice-4/Financement.sol` (All-or-Nothing Crowdfunding Escrow)
+
 ---
 
 ## Technology Stack
 
-- **Language:** Python 3
+- **Languages:** Python 3, Solidity (`^0.8.20`, `^0.8.24`)
+- **Blockchain & VM:** Ethereum Virtual Machine (EVM), Remix VM
 - **Network Framework:** Flask, Werkzeug
 - **HTTP Client:** Requests
 - **Cryptography & Data:** `hashlib`, `json`, `math`, `random`
-- **Interactive Development:** Jupyter Notebook, VS Code
+- **Interactive Development:** Jupyter Notebook, Remix IDE, VS Code
 
 ---
 
