@@ -13,6 +13,7 @@ Mundiapolis University.
 | **[TP-01](./TP-01)** | Cryptographic Primitives & Proof of Work | SHA-256 digest properties, block chaining, PoW mining loops, exponential difficulty scaling, tampering cost analysis | Immutability validation, avalanche demonstration | [Notebook](./TP-01/main.ipynb) |
 | **[TP-02](./TP-02)** | Proof of Stake & Network Slashing | Flask REST client-server architecture, stake-weighted proposer selection ($R_1-R_7$), compounding staking rewards, statistical fraud detection, slashing | Multi-node simulation, stress test suite | [Notebook](./TP-02/main.ipynb)<br>[Runner](./TP-02/main.py) |
 | **[TP-04](./TP-04)** | Smart Contract Engineering & EVM State Machines | Solidity state machines, Checks-Effects-Interactions (CEI), target-bounded treasury pools, time-locked licensing, conditional crowdfunding escrow | 4 Solidity contracts, verification suites | [Lab Root](./TP-04/README.md)<br>[Report](./TP-04/docs/rapport_04_blockchain.pdf) |
+| **[Final Project](https://github.com/ind4x/notarial-crowdfunding)** | Hybrid Notarial Crowdfunding dApp (Ethereum + IPFS) | Multi-campaign factory isolation, salted-hash on-chain KYC, EIP-712 legal consent, milestone governance & slashing, KYC-gated ERC-1155 shares, `O(1)` ERC-2222 dividends, P2P secondary market, client-side AES-256-GCM/RSA-OAEP IPFS bundles | Hardhat Solidity `0.8.24` suite, 53 automated tests, architecture specs | [Repository](https://github.com/ind4x/notarial-crowdfunding)<br>[Design Spec](https://github.com/ind4x/notarial-crowdfunding/blob/main/docs/conception.md) |
 
 ---
 
