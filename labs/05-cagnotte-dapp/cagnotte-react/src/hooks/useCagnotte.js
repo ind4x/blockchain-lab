@@ -2,7 +2,7 @@
 // les événements, transactions. Les composants n'ont plus qu'à afficher.
 import { useEffect, useState } from "react";
 import { BrowserProvider, Contract, parseEther } from "ethers";
-import { ADRESSE, ABI, CHAIN_ID } from "../contrat/config.js";
+import { ADRESSE, ABI, CHAIN_ID, BLOC_DEPLOIEMENT } from "../contrat/config.js";
 import { court } from "../utils/format.js";
 
 export function useCagnotte() {
@@ -32,8 +32,11 @@ export function useCagnotte() {
   // Historique : les événements du contrat, lus dans les logs des blocs
   // (eth_getLogs), du plus récent au plus ancien.
   async function lireHistorique(c) {
-    const dons = await c.queryFilter(c.filters.DonRecu(), 0);
-    const versements = await c.queryFilter(c.filters.CollecteVersee(), 0);
+    const dons = await c.queryFilter(c.filters.DonRecu(), BLOC_DEPLOIEMENT);
+    const versements = await c.queryFilter(
+      c.filters.CollecteVersee(),
+      BLOC_DEPLOIEMENT,
+    );
     const lignes = [...dons, ...versements].map((e) => ({
       evenement: e.eventName,
       adresse: e.args[0],
@@ -57,7 +60,7 @@ export function useCagnotte() {
 
     const id = "0x" + CHAIN_ID.toString(16);
     afficher(
-      `Choisir le réseau Hardhat (chain ID ${CHAIN_ID}) dans MetaMask.`,
+      `Choisir le réseau Sepolia (chain ID ${CHAIN_ID}) dans MetaMask.`,
       "erreur",
     );
     try {
@@ -72,9 +75,10 @@ export function useCagnotte() {
         params: [
           {
             chainId: id,
-            chainName: "Localhost 8545",
-            rpcUrls: ["http://127.0.0.1:8545"],
-            nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+            chainName: "Sepolia",
+            rpcUrls: ["https://ethereum-sepolia-rpc.publicnode.com"],
+            nativeCurrency: { name: "Sepolia Ether", symbol: "ETH", decimals: 18 },
+            blockExplorerUrls: ["https://sepolia.etherscan.io"],
           },
         ],
       });
