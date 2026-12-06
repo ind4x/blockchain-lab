@@ -45,6 +45,7 @@ Thumbs.db
 *.swp
 *~
 .idea/
+.vscode/
 
 # Separate Standalone Repositories
 Final-Project/

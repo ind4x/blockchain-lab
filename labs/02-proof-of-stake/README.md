@@ -10,7 +10,7 @@ mechanisms over a simulated peer-to-peer network managed by a central Flask REST
 ## Lab Structure
 
 ```text
-TP-02/
+02-proof-of-stake/
 ├── README.md                          # Laboratory documentation and architecture specification
 ├── Server.py                          # Base Flask network server defining state, data models, and REST endpoints
 ├── run_server.py                      # Server runner injecting functional consensus logic (R2, R5, R6, R7)
@@ -90,14 +90,14 @@ pip install flask requests
 Run the complete simulation script (which automatically spins up the server in a background thread if not already running):
 
 ```bash
-cd TP-02
+cd labs/02-proof-of-stake
 python3 main.py
 ```
 
 ### 3. Option B: Interactive Execution via Jupyter Notebook
 1. Start the Flask server in a terminal:
    ```bash
-   cd TP-02
+   cd labs/02-proof-of-stake
    python3 run_server.py
    ```
 2. Open Jupyter in a separate terminal:

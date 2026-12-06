@@ -7,7 +7,7 @@ consensus, and the mechanics of tamper-evident history.
 ## Lab Structure
 
 ```text
-TP-01/
+01-proof-of-work/
 ├── README.md                          # Laboratory documentation and technical specification
 ├── main.ipynb                         # Interactive notebook containing implementations and experiments
 └── docs/
@@ -79,10 +79,10 @@ The integrity pipeline performs sequential validation across the ledger:
 - Jupyter Notebook / VS Code Jupyter extension
 
 ### Running the Notebook
-From the repository root or the `TP-01` directory:
+From the repository root or the `labs/01-proof-of-work` directory:
 
 ```bash
-cd TP-01
+cd labs/01-proof-of-work
 jupyter notebook main.ipynb
 ```
 

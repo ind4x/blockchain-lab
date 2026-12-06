@@ -11,7 +11,7 @@ and conditional crowdfunding escrow architectures.
 ## Lab Structure
 
 ```text
-TP-04/
+04-smart-contracts/
 ├── README.md                          # Root laboratory documentation and EVM architectural specification
 ├── docs/
 │   ├── TP05_SmartContract.pdf         # Course syllabus and official laboratory requirements
