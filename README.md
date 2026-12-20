@@ -1,14 +1,8 @@
-# Blockchain Lab
+# blockchain-lab
 
-This repository hosts practical implementations, consensus algorithms, smart contracts, and decentralized applications developed for the Blockchain Engineering curriculum at Mundiapolis University.
+Five progressive blockchain labs from the Blockchain Engineering course at Mundiapolis University: hashing and Proof of Work, a Flask-based Proof of Stake network, Hardhat 3 with Viem, four Solidity contracts, and a React dApp. A sixth item, the final project, lives in a separate repository.
 
-Each laboratory focuses on a distinct layer of the blockchain stack, progressing from cryptographic primitives and consensus simulations to Solidity state machines, Hardhat 3 tooling, and full-stack Ethereum dApp integration.
-
----
-
-## Laboratory Overview
-
-The table below summarizes all laboratories in this repository along with the external final project repository:
+## Contents
 
 | Laboratory | Domain & Topic | Core Methodology | Primary Deliverables | Reference |
 | :--- | :--- | :--- | :--- | :--- |
@@ -19,39 +13,22 @@ The table below summarizes all laboratories in this repository along with the ex
 | **[05 - Cagnotte dApp](./labs/05-cagnotte-dapp)** | Full-Stack Ethereum dApp (`Cagnotte`) | Hardhat 3 + Ignition deployment of `Cagnotte.sol` on local node, Viem automated test suite, React 19 + Vite + `ethers.js v6` web frontend connected to MetaMask with multi-account donation and treasurer payout workflows | Hardhat project, React dApp, launcher scripts, illustrated report | [README](./labs/05-cagnotte-dapp/README.md)<br>[Report](./labs/05-cagnotte-dapp/docs/rapport_05_blockchain.pdf) |
 | **[Final Project](https://github.com/ind4x/notarial-crowdfunding)** | Hybrid Notarial Crowdfunding dApp (Ethereum + IPFS) | Multi-campaign factory isolation, salted-hash on-chain KYC, EIP-712 legal consent, milestone governance & slashing, KYC-gated ERC-1155 shares, `O(1)` ERC-2222 dividends, P2P secondary market, client-side AES-256-GCM/RSA-OAEP IPFS bundles | Hardhat Solidity `0.8.24` suite, 53 automated tests, architecture specs | [Repository](https://github.com/ind4x/notarial-crowdfunding)<br>[Design Spec](https://github.com/ind4x/notarial-crowdfunding/blob/main/docs/conception.md) |
 
----
-
-## Repository Structure
-
-The repository is organized into the following layout:
+## Layout
 
 ```text
-blockchain-lab/
-├── labs/
-│   ├── 01-proof-of-work/          # SHA-256 hashing, block chaining, and PoW notebook
-│   ├── 02-proof-of-stake/         # Flask PoS consensus server, slashing, and participant notebooks
-│   ├── 03-hardhat-viem/           # Hardhat 3 workspace with Counter contract, Ignition, and Viem tests
-│   ├── 04-smart-contracts/        # Four Solidity EVM state-machine exercises and report
-│   └── 05-cagnotte-dapp/          # Full-stack Cagnotte dApp (Hardhat 3 + React 19 + ethers.js v6)
-├── .gitignore                     # Git ignore rules for Python, Node.js, Hardhat, and editors
-├── LICENSE                        # MIT License
-└── README.md                      # Repository overview and running instructions
+labs/
+  01-proof-of-work/    main.ipynb
+  02-proof-of-stake/   Server.py, run_server.py, main.py, main.ipynb, participants/
+  03-hardhat-viem/     codebase/ (contracts, ignition, scripts, test)
+  04-smart-contracts/  exercice-1..4 (Distributeur, Cagnotte, Licence, Financement)
+  05-cagnotte-dapp/    cagnotte-hardhat, cagnotte-react, launch.sh
 ```
 
----
+## Running the labs
 
-## General Running Instructions
+Requirements: Python 3.10+, Node.js 20+ with npm, Git, and MetaMask for lab 05.
 
-Follow the instructions below to set up the local environment and execute each laboratory.
-
-### Prerequisites
-
-- **Python:** 3.10 or higher (`venv` for labs `01-proof-of-work` and `02-proof-of-stake`)
-- **Node.js:** 20 or higher and `npm` (for labs `03-hardhat-viem` and `05-cagnotte-dapp`)
-- **Wallet:** MetaMask browser extension (for `05-cagnotte-dapp` interaction)
-- **Git**
-
-### Setup and Environment
+### Setup
 
 1. **Clone the repository:**
    ```bash
@@ -66,15 +43,13 @@ Follow the instructions below to set up the local environment and execute each l
    pip install jupyter flask requests
    ```
 
-### Executing Laboratories
-
-#### Running Lab 01 (Proof of Work)
+### Lab 01 (Proof of Work)
 Launch Jupyter from the repository root:
 ```bash
 jupyter notebook labs/01-proof-of-work/main.ipynb
 ```
 
-#### Running Lab 02 (Proof of Stake Simulation)
+### Lab 02 (Proof of Stake Simulation)
 - **Automated execution:**
   ```bash
   cd labs/02-proof-of-stake
@@ -90,7 +65,7 @@ jupyter notebook labs/01-proof-of-work/main.ipynb
   jupyter notebook labs/02-proof-of-stake/main.ipynb
   ```
 
-#### Running Lab 03 (Hardhat 3 & Viem Fundamentals)
+### Lab 03 (Hardhat 3 & Viem Fundamentals)
 Install dependencies and run the Solidity and Viem test suites from `labs/03-hardhat-viem/codebase`:
 ```bash
 cd labs/03-hardhat-viem/codebase
@@ -99,14 +74,14 @@ npx hardhat build
 npx hardhat test
 ```
 
-#### Running Lab 04 (Solidity Smart Contracts)
+### Lab 04 (Solidity Smart Contracts)
 Deploy and test the contracts in [Remix Ethereum IDE](https://remix.ethereum.org) using the **Remix VM (Cancun)**:
 - **Exercice 1:** `labs/04-smart-contracts/exercice-1/Distributeur.sol` (Vending Machine & Access Control)
 - **Exercice 2:** `labs/04-smart-contracts/exercice-2/Cagnotte.sol` (Capped Treasury & CEI Payout)
 - **Exercice 3:** `labs/04-smart-contracts/exercice-3/Licence.sol` (Temporal Software Licensing)
 - **Exercice 4:** `labs/04-smart-contracts/exercice-4/Financement.sol` (All-or-Nothing Crowdfunding Escrow)
 
-#### Running Lab 05 (Full-Stack Cagnotte dApp)
+### Lab 05 (Full-Stack Cagnotte dApp)
 Start the local Hardhat node, deploy `Cagnotte.sol` with Ignition, and launch the React frontend:
 ```bash
 cd labs/05-cagnotte-dapp/cagnotte-hardhat
@@ -125,9 +100,8 @@ npm run dev
 ```
 Alternatively, run `./labs/05-cagnotte-dapp/launch.sh` to start the local workflow automatically.
 
----
 
-## Technology Stack
+## Tooling
 
 The laboratories in this repository rely on the following languages, frameworks, and tools:
 
@@ -138,15 +112,14 @@ The laboratories in this repository rely on the following languages, frameworks,
 - **Cryptography & Data:** `hashlib`, `json`, `math`, `random`
 - **Interactive Development:** Jupyter Notebook, Remix IDE, VS Code
 
----
-
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
+MIT. See [LICENSE](LICENSE).
 
 ## Author
 
-- **Author:** Youssef Fellah ([ind4x_](https://github.com/ind4x))
-- **Institution:** Mundiapolis University, Engineering Cycle
+Youssef Fellah - https://github.com/ind4x
+
+## Collaborators
+
+None. This is a solo repository. Issues and pull requests are welcome.
