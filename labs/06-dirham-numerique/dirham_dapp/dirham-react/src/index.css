@@ -1,0 +1,135 @@
+/* Feuille de style de la dApp Dirham numérique : encre prune, menthe pour valider. */
+:root {
+  --encre: #3a1238;
+  --prune: #7b2a74;
+  --rose: #c85c9e;
+  --lilas: #efe1f0;
+  --papier: #faf6fb;
+  --menthe: #0f8f6b;
+  --brique: #bf3a22;
+  --gris: #75647a;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  color: var(--encre);
+  background: var(--papier);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+h1, h2, p { margin: 0; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
+
+/* Page : le rail des guichets à gauche, le billet et le comptoir à droite */
+.page { display: grid; grid-template-columns: 188px 1fr; min-height: 100vh; }
+main { display: flex; flex-direction: column; gap: 26px; padding: 28px 34px 84px; }
+.comptoir { display: grid; grid-template-columns: 340px 1fr; gap: 34px; align-items: start; }
+
+/* Rail : l'onglet actif est découpé dans l'encre, dans la couleur du papier */
+.rail {
+  position: sticky; top: 0; display: flex; flex-direction: column; height: 100vh;
+  padding: 28px 0 24px 20px; color: white;
+  background: linear-gradient(170deg, var(--encre), var(--prune));
+}
+.piece {
+  display: grid; place-items: center; width: 76px; height: 76px; margin: 0 0 30px 12px;
+  border-radius: 50%; border: 3px double var(--lilas);
+  font: 800 21px "Bodoni Moda", serif;
+}
+.onglet {
+  position: relative; padding: 13px 18px; border: none; border-radius: 22px 0 0 22px;
+  text-align: left; font-size: 17px; font-weight: 600; color: var(--lilas); background: none;
+}
+.onglet:hover { color: white; }
+.onglet.actif { color: var(--encre); background: var(--papier); }
+.onglet.actif::before, .onglet.actif::after {
+  content: ""; position: absolute; right: 0; width: 20px; height: 20px;
+}
+.onglet.actif::before {
+  top: -20px;
+  background: radial-gradient(circle at 0 0, transparent 20px, var(--papier) 20.5px);
+}
+.onglet.actif::after {
+  bottom: -20px;
+  background: radial-gradient(circle at 0 100%, transparent 20px, var(--papier) 20.5px);
+}
+.connexion {
+  margin: auto 20px 0 0; padding: 12px 10px; border: 1.5px solid var(--lilas); border-radius: 14px;
+  font-weight: 600; color: white; background: transparent;
+}
+.connexion:hover { color: var(--encre); background: white; }
+
+/* Billet : 2 réseaux de cercles décalés donnent le moiré d'un billet de banque */
+.billet {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+  padding: 24px 30px; border: 2px solid var(--prune); border-radius: 12px;
+  outline: 1px solid var(--rose); outline-offset: -9px;
+  background:
+    repeating-radial-gradient(circle at 84% 46%, transparent 0 6px, rgba(123, 42, 116, 0.2) 6px 7px),
+    repeating-radial-gradient(circle at 91% 60%, transparent 0 7px, rgba(200, 92, 158, 0.22) 7px 8px),
+    linear-gradient(100deg, white 30%, var(--lilas));
+}
+.billet header, .billet footer {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 18px;
+}
+.billet h1 { font: 700 24px "Bodoni Moda", serif; color: var(--prune); }
+.billet header h1 { flex: 1; }
+.billet header p { font-size: 16px; color: var(--prune); }
+.valeur { font: 700 30px "Bodoni Moda", serif; color: var(--prune); }
+.valeur strong { font-size: 84px; font-weight: 800; line-height: 1; color: var(--encre); }
+.billet footer p { font-size: 19px; font-weight: 700; }
+.billet code { flex: 1; font-size: 14px; color: var(--gris); }
+.billet button {
+  padding: 9px 16px; border: none; border-radius: 10px; font-weight: 600;
+  color: white; background: var(--encre);
+}
+.billet button:disabled { opacity: 0.45; cursor: default; }
+
+/* Guichet : un formulaire par action */
+.guichet { display: flex; flex-direction: column; gap: 14px; }
+.guichet h2, .releve h2 { font: 700 27px "Bodoni Moda", serif; color: var(--prune); }
+.guichet p { font-size: 15px; line-height: 1.45; color: var(--gris); }
+.guichet label { display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; }
+.guichet input, .guichet select {
+  padding: 11px 14px; border: 1.5px solid #d9c3db; border-radius: 10px; font-size: 18px;
+  color: var(--encre); background: white;
+}
+.valider {
+  padding: 13px 18px; border: none; border-radius: 10px; font-size: 17px; font-weight: 700;
+  color: white; background: var(--menthe);
+}
+.valider:hover { background: #0b7558; }
+
+/* Relevé : une ligne par opération, comme un ticket de caisse */
+.releve ul { margin: 12px 0 0; padding: 0; list-style: none; border-top: 2px dashed #d9c3db; }
+.releve li {
+  display: grid; grid-template-columns: 112px 1fr 64px 124px; gap: 12px; align-items: baseline;
+  padding: 12px 2px; border-bottom: 2px dashed #e8d8ea; font-size: 16px;
+}
+.nature { font-weight: 700; }
+.gens, .bloc { color: var(--gris); }
+.bloc { font-size: 14px; }
+.releve strong { font-size: 19px; text-align: right; font-variant-numeric: tabular-nums; }
+.entree strong { color: var(--menthe); }
+.sortie strong { color: var(--brique); }
+.vide { margin-top: 12px; color: var(--gris); }
+
+/* Message : en bas de la page */
+.message {
+  position: fixed; left: 222px; right: 34px; bottom: 20px; padding: 14px 20px;
+  border-radius: 12px; font-size: 16px; font-weight: 600; color: white; background: var(--encre);
+}
+.message.ok { background: var(--menthe); }
+.message.erreur { background: var(--brique); }
+
+@media (max-width: 900px) {
+  .page { grid-template-columns: 1fr; }
+  .rail { position: static; flex-flow: row wrap; align-items: center; height: auto; padding: 14px; }
+  .piece { width: 52px; height: 52px; margin: 0; font-size: 15px; }
+  .onglet, .onglet.actif { border-radius: 12px; }
+  .onglet.actif::before, .onglet.actif::after { display: none; }
+  .connexion { margin: 0 0 0 auto; }
+  .comptoir { grid-template-columns: 1fr; }
+  .valeur strong { font-size: 54px; }
+  .message { left: 16px; right: 16px; }
+}
